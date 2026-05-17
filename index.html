@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patil Hotel | Luxury Stay & Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f8f5f0;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.75);
+      backdrop-filter:blur(8px);
+    }
+
+    .logo{
+      color:#f4c430;
+      font-size:32px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:28px;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#f4c430;
+    }
+
+    .hero{
+      height:100vh;
+      background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.65)),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:0 10%;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      margin-bottom:20px;
+      animation:slideDown 1s ease;
+    }
+
+    .hero-content span{
+      color:#f4c430;
+    }
+
+    .hero-content p{
+      max-width:750px;
+      margin:auto;
+      font-size:18px;
+      color:#eee;
+      line-height:1.8;
+      margin-bottom:30px;
+      animation:fadeIn 2s ease;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 34px;
+      background:#f4c430;
+      color:#111;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(244,196,48,0.4);
+    }
+
+    .btn:hover{
+      background:white;
+      transform:translateY(-4px);
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#b8860b;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#555;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .rooms{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .room-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .room-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .room-card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .room-info{
+      padding:25px;
+    }
+
+    .room-info h3{
+      margin-bottom:12px;
+      color:#b8860b;
+    }
+
+    .room-info p{
+      color:#555;
+      line-height:1.7;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:22px;
+      font-weight:700;
+      color:#111;
+    }
+
+    .services{
+      background:#fff;
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .service-box{
+      background:#faf6ef;
+      padding:35px;
+      border-radius:18px;
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .service-box:hover{
+      background:#f4c430;
+      color:white;
+      transform:translateY(-8px);
+    }
+
+    .service-box h3{
+      margin:18px 0;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      border-radius:18px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    .stats{
+      background:#1e1b16;
+      color:white;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat-box{
+      padding:40px 20px;
+      background:#2a241c;
+      border-radius:18px;
+    }
+
+    .stat-box h3{
+      font-size:52px;
+      color:#f4c430;
+      margin-bottom:10px;
+    }
+
+    .reviews{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .review-card{
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      border-left:5px solid #f4c430;
+    }
+
+    .review-card p{
+      line-height:1.8;
+      color:#555;
+      margin-bottom:15px;
+    }
+
+    .review-card h4{
+      color:#b8860b;
+    }
+
+    .contact{
+      background:#fff;
+    }
+
+    form{
+      max-width:700px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    form input,
+    form textarea{
+      padding:16px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      font-size:16px;
+      outline:none;
+    }
+
+    form textarea{
+      resize:none;
+      height:150px;
+    }
+
+    footer{
+      background:#111;
+      color:#aaa;
+      text-align:center;
+      padding:25px;
+    }
+
+    .top-btn{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:#f4c430;
+      color:#111;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      cursor:pointer;
+      font-size:22px;
+      font-weight:bold;
+      box-shadow:0 0 20px rgba(244,196,48,0.4);
+    }
+
+    @keyframes slideDown{
+      from{
+        opacity:0;
+        transform:translateY(-40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    @media(max-width:768px){
+      nav{
+        display:none;
+      }
+
+      .hero-content h1{
+        font-size:46px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Patil Hotel</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Welcome to <span>Patil Hotel</span></h1>
+    <p>
+      Experience luxury rooms, delicious food, premium hospitality, and unforgettable comfort.
+      Patil Hotel offers a modern stay with elegant interiors and world-class services.
+    </p>
+
+    <a href="#rooms" class="btn">Book Your Stay</a>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="section-title">
+    <h2>Luxury Rooms</h2>
+    <p>Choose from our premium range of luxury rooms and suites.</p>
+  </div>
+
+  <div class="rooms">
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Room">
+      <div class="room-info">
+        <h3>Deluxe Room</h3>
+        <p>Elegant deluxe room with king-size bed, free WiFi, AC, and balcony view.</p>
+        <div class="price">₹3,999 / Night</div>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="Room">
+      <div class="room-info">
+        <h3>Executive Suite</h3>
+        <p>Luxury suite with premium interiors, lounge area, smart TV, and dining setup.</p>
+        <div class="price">₹6,999 / Night</div>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1200&auto=format&fit=crop" alt="Room">
+      <div class="room-info">
+        <h3>Family Room</h3>
+        <p>Perfect room for family vacations with spacious design and modern facilities.</p>
+        <div class="price">₹5,499 / Night</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Hotel Services</h2>
+    <p>Enjoy premium hospitality and luxury facilities during your stay.</p>
+  </div>
+
+  <div class="service-grid">
+    <div class="service-box">
+      <h3>Restaurant</h3>
+      <p>Multi-cuisine restaurant with delicious Indian and international dishes.</p>
+    </div>
+
+    <div class="service-box">
+      <h3>Swimming Pool</h3>
+      <p>Relax in our modern swimming pool with beautiful ambiance.</p>
+    </div>
+
+    <div class="service-box">
+      <h3>Free WiFi</h3>
+      <p>High-speed internet access available in all rooms and hotel areas.</p>
+    </div>
+
+    <div class="service-box">
+      <h3>24/7 Support</h3>
+      <p>Friendly hotel staff available anytime for customer assistance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title">
+    <h2>Hotel Gallery</h2>
+    <p>Explore the beautiful interiors and premium atmosphere of Patil Hotel.</p>
+  </div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="Hotel">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200&auto=format&fit=crop" alt="Hotel">
+    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1200&auto=format&fit=crop" alt="Hotel">
+    <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1200&auto=format&fit=crop" alt="Hotel">
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-box">
+    <h3 id="roomsCount">0</h3>
+    <p>Luxury Rooms</p>
+  </div>
+
+  <div class="stat-box">
+    <h3 id="guestsCount">0</h3>
+    <p>Happy Guests</p>
+  </div>
+
+  <div class="stat-box">
+    <h3 id="staffCount">0</h3>
+    <p>Professional Staff</p>
+  </div>
+
+  <div class="stat-box">
+    <h3 id="yearsCount">0</h3>
+    <p>Years Experience</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Guest Reviews</h2>
+    <p>See what our guests say about their stay experience.</p>
+  </div>
+
+  <div class="reviews">
+    <div class="review-card">
+      <p>“Amazing hotel with beautiful rooms and delicious food. Staff was very friendly.”</p>
+      <h4>— Rahul Patil</h4>
+    </div>
+
+    <div class="review-card">
+      <p>“Excellent service and luxury atmosphere. Best hotel experience for family vacations.”</p>
+      <h4>— Sneha Jadhav</h4>
+    </div>
+
+    <div class="review-card">
+      <p>“Very clean rooms, fast service, and premium hospitality. Highly recommended.”</p>
+      <h4>— Aditya Deshmukh</h4>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+    <p>Reserve your room now and enjoy a luxurious hotel experience.</p>
+  </div>
+
+  <form id="bookingForm">
+    <input type="text" placeholder="Enter Your Name" required>
+    <input type="email" placeholder="Enter Your Email" required>
+    <input type="date" required>
+    <textarea placeholder="Special Request"></textarea>
+    <button type="submit" class="btn">Book Now</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Patil Hotel | Luxury Stay & Dining Experience</p>
+</footer>
+
+<div class="top-btn" onclick="scrollTopPage()">↑</div>
+
+<script>
+  const stats = {
+    roomsCount:120,
+    guestsCount:5200,
+    staffCount:85,
+    yearsCount:15
+  };
+
+  function animateValue(id,target){
+    let count=0;
+    let speed=target/100;
+
+    let interval=setInterval(()=>{
+      count+=speed;
+
+      if(count>=target){
+        count=target;
+        clearInterval(interval);
+      }
+
+      document.getElementById(id).innerText=Math.floor(count)+"+";
+    },20);
+  }
+
+  window.onload=()=>{
+    animateValue('roomsCount',stats.roomsCount);
+    animateValue('guestsCount',stats.guestsCount);
+    animateValue('staffCount',stats.staffCount);
+    animateValue('yearsCount',stats.yearsCount);
+  }
+
+  function scrollTopPage(){
+    window.scrollTo({
+      top:0,
+      behavior:'smooth'
+    });
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    alert('Thank You! Your booking inquiry has been submitted.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
